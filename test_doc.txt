@@ -1,0 +1,59 @@
+Document 1: AI Lab Security Policy
+
+All engineers must follow strict security procedures when accessing the AI development environment. API keys and authentication credentials must never be shared with other team members. Sensitive credentials should be stored using environment variables rather than being written directly inside Python files.
+
+Document 2: Atlas AI Assistant
+
+Atlas is an artificial intelligence assistant designed to help software engineers understand complex code. The assistant has a blue interface and specialises in explaining Python programs, debugging errors, and suggesting improvements to existing code.
+
+Document 3: API Key Management
+
+Developers should never commit API keys, passwords, or other credentials to GitHub repositories. Secret information should be stored inside environment variables or secure secret-management systems. Files containing credentials should also be excluded from Git using a .gitignore file.
+
+Document 4: Nova AI Assistant
+
+Nova is an AI assistant designed primarily for students. It has a purple interface and focuses on explaining difficult technical concepts using simple language, examples, and step-by-step explanations.
+
+Document 5: Vector Databases
+
+Vector databases store numerical representations of information known as embeddings. Unlike traditional databases that mainly search for exact matches, vector databases can retrieve information based on semantic similarity.
+
+Document 6: Chroma Database
+
+Chroma is a vector database commonly used in AI applications. In our RAG project, Chroma stores the embeddings generated from document chunks and allows the application to retrieve chunks that are semantically similar to a user's question.
+
+Document 7: Python Development
+
+Python is widely used for artificial intelligence and machine learning development. Its simple syntax and large ecosystem of libraries make it useful for building applications involving language models, data processing, automation, and machine learning.
+
+Document 8: Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation, commonly called RAG, combines information retrieval with large language models. Before generating an answer, a RAG system searches an external knowledge source for information relevant to the user's question.
+
+Document 9: Document Chunking
+
+Large documents are often divided into smaller sections called chunks before being stored in a vector database. Chunking helps retrieval systems locate specific pieces of relevant information without sending an entire document to the language model.
+
+Document 10: Embedding Models
+
+Embedding models convert text into numerical vectors that represent meaning. Text discussing similar concepts will generally produce vectors located closer together, allowing a system to perform semantic searches rather than relying entirely on matching keywords.
+
+Document 11: Orion AI Assistant
+
+Orion is an AI assistant built for data analysts. It has a green interface and specialises in analysing datasets, explaining statistical results, and helping users identify patterns in business data.
+
+Document 12: Large Language Models
+
+Large language models are AI systems trained on large amounts of text. They can generate natural-language responses, summarise information, write code, and perform many language-based tasks, but their internal training data may not contain current or private information.
+
+Document 13: Semantic Search
+
+Semantic search attempts to understand the meaning behind a query rather than searching only for identical words. For example, a search for "software that stores vectors" could retrieve information about vector databases even when those exact words do not appear together.
+
+Document 14: Git Version Control
+
+Git allows developers to track changes made to source code over time. GitHub can be used to host Git repositories remotely, making it easier to collaborate with other developers and maintain a history of project changes.
+
+Document 15: Machine Learning Training
+
+Machine learning models learn patterns from training data. The quality, quantity, and relevance of training data can significantly affect model performance. Evaluation data is then used to measure how well the trained model performs on information it has not previously seen.
