@@ -69,9 +69,10 @@ Create a `.env` file in the project directory:
 
 ```text
 OPENAI_API_KEY=your_openai_api_key
+OPENAI_CHAT_MODEL=gpt-4.1-mini
 ```
 
-The `.env` file is excluded from Git and should never be committed to the repository.
+The `.env` file is excluded from Git and should never be committed to the repository. Choose a chat model available to your API account. Embedding and generation calls can incur charges; the local chunk inspection script does not use the API.
 
 ## Running the Project
 
@@ -80,6 +81,8 @@ First, build the vector database:
 ```bash
 python indexing_pipeline_script.py
 ```
+
+The indexing script accepts an optional document path (TXT, PDF or Markdown). It skips chunks with matching deterministic IDs on subsequent runs; optional similarity-search tests can be enabled with `--test-queries`. Existing indexes created by older versions may contain duplicate IDs, and changed documents can leave old chunks behind. To obtain a clean index, back up or rename the local `chroma_db/` directory and rebuild deliberately (this incurs new embedding charges).
 
 Then run the RAG query system:
 
