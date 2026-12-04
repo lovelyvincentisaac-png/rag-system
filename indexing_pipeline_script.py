@@ -1,5 +1,7 @@
 # Imports
 import os
+import hashlib
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -20,6 +22,11 @@ load_dotenv()
 
 def run_rag_pipeline(file_path):
 
+    if not os.getenv("OPENAI_API_KEY"):
+        raise SystemExit("Set OPENAI_API_KEY in your .env file first.")
+    if not Path(file_path).is_file():
+        raise FileNotFoundError(file_path)
+
     # STEP 1: Load documents
     print(f"\n[1/4] Loading document: {file_path}")
 
@@ -27,7 +34,7 @@ def run_rag_pipeline(file_path):
         loader = PyPDFLoader(file_path)
 
     elif file_path.endswith(".txt"):
-        loader = TextLoader(file_path)
+        loader = TextLoader(file_path, encoding="utf-8")
 
     elif file_path.endswith(".md"):
         loader = UnstructuredMarkdownLoader(file_path)
@@ -52,6 +59,8 @@ def run_rag_pipeline(file_path):
 
     chunks = text_splitter.split_documents(docs)
 
+    if not chunks:
+        raise ValueError("No text chunks were extracted from the document.")
     print(f"✅ Created {len(chunks)} chunks")
 
 
@@ -69,11 +78,14 @@ def run_rag_pipeline(file_path):
     # STEP 4: Create vector store
     print(f"\n[4/4] Creating vector store")
 
-    vectorstore = Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings,
-        persist_directory="./chroma_db"
-    )
+    vectorstore = Chroma(embedding_function=embeddings, persist_directory="./chroma_db")
+    ids = [hashlib.sha256(f"{Path(file_path).resolve()}:{i}:{chunk.page_content}".encode()).hexdigest()
+           for i, chunk in enumerate(chunks)]
+    existing = set(vectorstore.get(ids=ids)["ids"])
+    missing = [(chunk, key) for chunk, key in zip(chunks, ids) if key not in existing]
+    if missing:
+        vectorstore.add_documents([chunk for chunk, _ in missing], ids=[key for _, key in missing])
+    print(f"Added {len(missing)} new chunks; skipped {len(existing)} existing chunks.")
 
     print(f"✅ Vector store created with {len(chunks)} chunks")
 
