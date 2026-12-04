@@ -1,6 +1,7 @@
 # Imports
 import os
 import hashlib
+import argparse
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -20,7 +21,7 @@ from langchain_chroma import Chroma
 load_dotenv()
 
 
-def run_rag_pipeline(file_path):
+def run_rag_pipeline(file_path, test_queries=False):
 
     if not os.getenv("OPENAI_API_KEY"):
         raise SystemExit("Set OPENAI_API_KEY in your .env file first.")
@@ -90,6 +91,9 @@ def run_rag_pipeline(file_path):
     print(f"✅ Vector store created with {len(chunks)} chunks")
 
 
+    if not test_queries:
+        return vectorstore
+
     # STEP 5: Test first query
     print(f"\n[TEST] Testing similarity search")
 
@@ -132,6 +136,8 @@ def run_rag_pipeline(file_path):
 
 if __name__ == "__main__":
 
-    file_path = "test_doc.txt"
-
-    vectorstore = run_rag_pipeline(file_path)
+    parser = argparse.ArgumentParser(description="Index a document for RAG.")
+    parser.add_argument("file", nargs="?", default="test_doc.txt")
+    parser.add_argument("--test-queries", action="store_true", help="Run optional paid similarity searches")
+    args = parser.parse_args()
+    vectorstore = run_rag_pipeline(args.file, test_queries=args.test_queries)
